@@ -1,0 +1,7 @@
+{
+  "name": "refugio-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
