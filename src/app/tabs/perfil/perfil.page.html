@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mi Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="avatar-box">
+    <ion-icon name="person-circle-outline" class="avatar"></ion-icon>
+    <h2>{{ usuario?.nombre || 'Usuario' }}</h2>
+    <p>{{ usuario?.rol === 'admin' ? 'Administrador' : 'Adoptante' }}</p>
+  </div>
+
+  <ion-card>
+    <ion-card-content>
+      <ion-item lines="full">
+        <ion-icon name="person-circle-outline" slot="start"></ion-icon>
+        <ion-label>
+          <p>Nombre</p>
+          <h3>{{ usuario?.nombre || '—' }}</h3>
+        </ion-label>
+      </ion-item>
+
+      <ion-item lines="full">
+        <ion-icon name="mail-outline" slot="start"></ion-icon>
+        <ion-label>
+          <p>Correo</p>
+          <h3>{{ usuario?.email || usuario?.correo || '—' }}</h3>
+        </ion-label>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-icon name="shield-checkmark-outline" slot="start"></ion-icon>
+        <ion-label>
+          <p>Rol</p>
+          <h3>{{ usuario?.rol || 'usuario' }}</h3>
+        </ion-label>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Agrega esto antes del botón de Cerrar Sesión -->
+  <ion-button expand="block" color="success" class="ion-margin-top" (click)="irAMisSolicitudes()">
+  <ion-icon name="document-text-outline" slot="start"></ion-icon>
+  Ver mis solicitudes de adopción
+  </ion-button>
+
+  <ion-button expand="block" color="danger" (click)="cerrarSesion()">
+    <ion-icon name="log-out-outline" slot="start"></ion-icon>
+    Cerrar sesión
+  </ion-button>
+</ion-content>

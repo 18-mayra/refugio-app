@@ -1,0 +1,89 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/admin" text="Atrás"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ esEdicion ? 'Editar Animal' : 'Nuevo Animal' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div *ngIf="cargando" class="ion-text-center ion-padding">
+    <ion-spinner color="success"></ion-spinner>
+  </div>
+
+  <ion-list *ngIf="!cargando">
+
+    <ion-item>
+      <ion-select label="Tipo" labelPlacement="floating" [(ngModel)]="tipo">
+        <ion-select-option value="Perro">Perro</ion-select-option>
+        <ion-select-option value="Gato">Gato</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Nombre" labelPlacement="floating" [(ngModel)]="nombre" required></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input type="number" label="Edad (años)" labelPlacement="floating" [(ngModel)]="edad"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Raza" labelPlacement="floating" [(ngModel)]="raza"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Comportamiento" labelPlacement="floating" [(ngModel)]="comportamiento"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Vacunas" labelPlacement="floating" [(ngModel)]="vacunas"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Enfermedades" labelPlacement="floating" [(ngModel)]="enfermedades"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-textarea label="Descripción" labelPlacement="floating" [(ngModel)]="descripcion" rows="3"></ion-textarea>
+    </ion-item>
+
+    <ion-item>
+      <ion-select label="Estado" labelPlacement="floating" [(ngModel)]="estado">
+        <ion-select-option value="Disponible">Disponible</ion-select-option>
+        <ion-select-option value="Adoptado">Adoptado</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+  </ion-list>
+
+  <!-- FOTO DESDE EL DISPOSITIVO (reemplaza el campo URL) -->
+  <div *ngIf="!cargando" class="foto-box">
+    <img *ngIf="vistaPrevia" [src]="vistaPrevia" alt="Vista previa">
+    <div *ngIf="!vistaPrevia" class="sin-foto">📷 Sin foto</div>
+  </div>
+
+  <ng-container *ngIf="!cargando">
+    <input #fileInput type="file" accept="image/*" hidden (change)="seleccionarImagen($event)">
+
+    <ion-button expand="block" fill="outline" color="success" (click)="fileInput.click()">
+      📷 {{ vistaPrevia ? 'Cambiar foto' : 'Elegir foto' }}
+    </ion-button>
+    <ion-button *ngIf="vistaPrevia" expand="block" fill="clear" color="danger" (click)="quitarImagen()">
+      Quitar foto
+    </ion-button>
+  </ng-container>
+
+  <ion-button
+    expand="block"
+    color="success"
+    class="ion-margin-top"
+    [disabled]="guardando || cargando"
+    (click)="guardar()">
+    <ion-spinner *ngIf="guardando" name="crescent"></ion-spinner>
+    <span *ngIf="!guardando">Guardar Animal</span>
+  </ion-button>
+
+</ion-content>

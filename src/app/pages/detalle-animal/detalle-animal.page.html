@@ -1,0 +1,58 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/animales"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="centro" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <p class="centro" *ngIf="!cargando && error">❌ No se pudo cargar la información</p>
+
+  <div *ngIf="animal">
+    <img class="foto" [src]="imagenDe(animal)" [alt]="animal.nombre" (error)="imagenError($event)" />
+
+    <div class="contenido">
+      <div class="titulo">
+        <h1>{{ animal.nombre }}</h1>
+        <span>{{ animal.tipo === 'Perro' ? '🐕' : '🐈' }}</span>
+      </div>
+
+      <span class="badge" [class.disponible]="disponible" [class.adoptado]="!disponible">
+        {{ disponible ? '✅ Disponible' : '❤️ ' + (animal.estado || 'Adoptado') }}
+      </span>
+
+      <div class="datos">
+        <div class="dato">
+          <small>🐾 Raza</small>
+          <strong>{{ animal.raza || 'No especificada' }}</strong>
+        </div>
+        <div class="dato">
+          <small>📅 Edad</small>
+          <strong>{{ animal.edad || '?' }} años</strong>
+        </div>
+      </div>
+
+      <h3>📝 Descripción</h3>
+      <p>{{ animal.descripcion || 'Sin descripción disponible.' }}</p>
+
+      <h3>💉 Vacunas</h3>
+      <p>{{ animal.vacunas || 'Información no disponible' }}</p>
+
+      <h3>🩺 Enfermedades</h3>
+      <p>{{ animal.enfermedades || 'Ninguna reportada' }}</p>
+
+      <ion-button *ngIf="disponible" expand="block" (click)="solicitar()">
+        🐾 Solicitar adopción
+      </ion-button>
+      <ion-button *ngIf="!disponible" expand="block" disabled>
+        ❤️ Ya fue adoptado
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

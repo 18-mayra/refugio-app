@@ -1,0 +1,14 @@
+.avatar-box {
+  text-align: center;
+  margin: 16px 0 24px;
+
+  .avatar {
+    font-size: 96px;
+    color: var(--ion-color-primary);
+  }
+
+  h2 { margin: 8px 0 0; font-weight: 600; }
+  p  { margin: 4px 0 0; color: var(--ion-color-medium); }
+}
+
+ion-card { margin: 0 0 20px; }

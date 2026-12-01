@@ -1,0 +1,77 @@
+// ===============================
+// SECCIÓN DEL AVISO DE PRIVACIDAD
+// ===============================
+.aviso-section {
+  margin-top: 24px;
+  padding: 16px;
+  background: #f5f5f5;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+
+  .checkbox-aviso {
+    --background: transparent;
+    --padding-start: 0;
+    --inner-padding-end: 0;
+    --min-height: auto;
+
+    // Checkbox a la izquierda, alineado con el texto
+    ion-checkbox {
+      --size: 22px;
+      --border-color: #ccc;
+      --border-color-checked: #4CAF50;
+      --checkbox-background: #ffffff;
+      --checkbox-background-checked: #4CAF50;
+      --checkmark-color: #ffffff;
+
+      --ion-color-base: #212121;
+      --ion-color-contrast: #212121;
+
+      align-items: flex-start;
+
+      // ⬇️ Forzar el texto negro
+      &::part(label) {
+        color: #212121 !important;
+        margin-left: 12px;
+      }
+
+      &::part(container) {
+        border-radius: 4px;
+      }
+
+      .texto-aviso {
+        color: #212121 !important;
+        font-size: 14px;
+        line-height: 1.4;
+        display: inline-block;
+
+        strong {
+          color: #212121 !important;
+          font-weight: 700;
+        }
+
+        small {
+          color: #212121 !important;
+          font-size: 13px;
+          display: inline-block;
+          margin-top: 2px;
+        }
+
+        .link-aviso {
+          color: #4CAF50 !important;
+          font-weight: bold;
+          text-decoration: underline;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+
+  .hint-text {
+    margin: 14px 0 0 0;
+    font-size: 12px;
+    color: #999;
+    text-align: center;
+    font-style: italic;
+    line-height: 1.3;
+  }
+}

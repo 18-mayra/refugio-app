@@ -1,0 +1,72 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>🐾 Refugio</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Saludo al usuario -->
+  <div class="saludo" *ngIf="usuario">
+    <h2>¡Hola, {{ usuario.nombre }}! 👋</h2>
+    <p>Bienvenido al Refugio de Animales</p>
+  </div>
+
+  <!-- Carrusel -->
+  <div class="carrusel">
+    <div class="slides">
+      <img
+        *ngFor="let slide of slides; let i = index"
+        [src]="slide.src"
+        [alt]="slide.alt"
+        [class.active]="i === slideActual"
+        class="slide">
+    </div>
+
+    <button class="nav-btn prev" (click)="prevSlide()">‹</button>
+    <button class="nav-btn next" (click)="nextSlide()">›</button>
+
+    <div class="indicadores">
+      <span
+        *ngFor="let slide of slides; let i = index"
+        [class.active]="i === slideActual"
+        (click)="irASlide(i)"
+        class="dot"></span>
+    </div>
+  </div>
+
+  <!-- Sección Perros -->
+  <div class="seccion">
+    <h2 class="titulo-seccion">🐶 Cómo cuidar a un perro</h2>
+
+    <ion-card *ngFor="let card of cardsPerro" class="card-cuidado">
+      <ion-card-header>
+        <ion-card-title>
+          <span class="emoji">{{ card.icono }}</span>
+          {{ card.titulo }}
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        {{ card.texto }}
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Sección Gatos -->
+  <div class="seccion">
+    <h2 class="titulo-seccion">🐱 Cómo cuidar a un gato</h2>
+
+    <ion-card *ngFor="let card of cardsGato" class="card-cuidado">
+      <ion-card-header>
+        <ion-card-title>
+          <span class="emoji">{{ card.icono }}</span>
+          {{ card.titulo }}
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        {{ card.texto }}
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>

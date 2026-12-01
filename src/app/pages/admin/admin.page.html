@@ -1,0 +1,84 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>🐾 Panel Admin</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarSesion()">Salir</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-segment [value]="seccionActual" (ionChange)="cambiarSeccion($any($event).detail.value)">
+      <ion-segment-button value="animales"><ion-label>Animales</ion-label></ion-segment-button>
+      <ion-segment-button value="usuarios"><ion-label>Usuarios</ion-label></ion-segment-button>
+      <ion-segment-button value="adopciones"><ion-label>Adopciones</ion-label></ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div *ngIf="cargando" class="ion-text-center ion-padding">
+    <ion-spinner color="success"></ion-spinner>
+  </div>
+
+  <!-- ANIMALES -->
+  <div *ngIf="!cargando && seccionActual === 'animales'">
+    <ion-button expand="block" color="success" routerLink="/editar-animal/nuevo" class="ion-margin-bottom">
+      ➕ Agregar Nuevo Animal
+    </ion-button>
+
+    <ion-card *ngFor="let animal of animales">
+      <ion-card-header>
+        <ion-card-title style="display: flex; justify-content: space-between;">
+          {{ animal.nombre }}
+          <ion-badge color="success">{{ animal.tipo }}</ion-badge>
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>Estado: <strong>{{ animal.estado }}</strong></p>
+        <ion-button size="small" color="warning" [routerLink]="['/editar-animal', animal.id]">
+          Editar
+        </ion-button>
+        <ion-button size="small" color="danger" (click)="eliminarAnimal(animal.id)">
+          Eliminar
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- USUARIOS -->
+  <div *ngIf="!cargando && seccionActual === 'usuarios'">
+    <ion-list>
+      <ion-item *ngFor="let user of usuarios">
+        <ion-label>
+          <h2>{{ user.nombre }}</h2>
+          <p>{{ user.email }} | Rol: {{ user.rol }}</p>
+        </ion-label>
+        <ion-badge slot="end" [color]="user.activo ? 'success' : 'danger'">
+          {{ user.activo ? 'Activo' : 'Bloqueado' }}
+        </ion-badge>
+        <ion-button slot="end" size="small" color="danger" *ngIf="user.rol !== 'admin'" (click)="bloquearUsuario(user.id)">
+          Bloquear
+        </ion-button>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <!-- ADOPCIONES -->
+  <div *ngIf="!cargando && seccionActual === 'adopciones'">
+    <ion-card *ngFor="let adop of adopciones">
+      <ion-card-header>
+        <ion-card-title>{{ adop.usuario_nombre }} quiere a {{ adop.animal_nombre }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{ adop.email }} |  {{ adop.telefono }}</p>
+        <p>Estado: <strong>{{ adop.estado }}</strong></p>
+        <div *ngIf="adop.estado === 'pendiente'" class="ion-margin-top">
+          <ion-button size="small" color="success" (click)="responderAdopcion(adop.id, 'aprobar')">Aprobar</ion-button>
+          <ion-button size="small" color="danger" (click)="responderAdopcion(adop.id, 'rechazar')">Rechazar</ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>

@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>🐾 Aviso de Privacidad</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2>Refugio de Animales</h2>
+  <p><strong>Última actualización:</strong> 15 de julio de 2026</p>
+
+  <p>En cumplimiento con la <strong>Ley Federal de Protección de Datos Personales (LFPD)</strong>, le informamos:</p>
+
+  <h3>1. Datos que recopilamos</h3>
+  <ul>
+    <li>Nombre completo</li>
+    <li>Correo electrónico</li>
+    <li>Historial de adopciones</li>
+  </ul>
+
+  <h3>2. Finalidades</h3>
+  <ul>
+    <li>Crear y administrar su cuenta</li>
+    <li>Procesar solicitudes de adopción</li>
+    <li>Enviar notificaciones</li>
+  </ul>
+
+  <h3>3. Derechos ARCO</h3>
+  <p>Puede ejercer sus derechos escribiendo a <strong>psgm.3112@gmail.com</strong>.</p>
+
+  <h3>4. Consentimiento</h3>
+  <p>Al marcar la casilla, usted otorga su consentimiento libre, informado y expreso para el tratamiento de sus datos personales.</p>
+
+  <ion-item lines="none" class="ion-margin-top">
+    <ion-checkbox [(ngModel)]="aceptado" labelPlacement="end" justify="start">
+      He leído y acepto el Aviso de Privacidad
+    </ion-checkbox>
+  </ion-item>
+
+  <ion-button
+    expand="block"
+    color="success"
+    class="ion-margin-top"
+    [disabled]="!aceptado"
+    (click)="aceptar()">
+    Aceptar y Continuar
+  </ion-button>
+</ion-content>

@@ -1,0 +1,121 @@
+.saludo {
+  padding: 16px;
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  color: white;
+
+  h2 {
+    margin: 0 0 4px 0;
+    font-size: 22px;
+    font-weight: bold;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.9;
+  }
+}
+
+.carrusel {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #000;
+
+  .slides {
+    width: 100%;
+    height: 100%;
+    position: relative;
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+
+      &.active {
+        opacity: 1;
+      }
+    }
+  }
+
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    border: none;
+    font-size: 28px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+
+    &.prev { left: 10px; }
+    &.next { right: 10px; }
+  }
+
+  .indicadores {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    z-index: 10;
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: background 0.3s;
+
+      &.active {
+        background: white;
+      }
+    }
+  }
+}
+
+.seccion {
+  padding: 16px 8px;
+
+  .titulo-seccion {
+    padding-left: 8px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #4CAF50;
+    margin-bottom: 8px;
+  }
+}
+
+.card-cuidado {
+  margin: 8px 0;
+  border-left: 4px solid #4CAF50;
+
+  ion-card-title {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+
+    .emoji {
+      margin-right: 8px;
+      font-size: 20px;
+    }
+  }
+
+  ion-card-content {
+    font-size: 14px;
+    color: #555;
+  }
+}

@@ -1,0 +1,33 @@
+.centro { text-align: center; margin: 40px 16px; color: var(--ion-color-medium); }
+
+.foto { width: 100%; height: 260px; object-fit: cover; display: block; }
+
+.contenido { padding: 16px; }
+
+.titulo {
+  display: flex; align-items: center; justify-content: space-between;
+  h1 { margin: 0; font-size: 26px; font-weight: 700; }
+  span { font-size: 28px; }
+}
+
+.badge {
+  display: inline-block; margin: 8px 0 16px;
+  padding: 4px 12px; border-radius: 12px;
+  font-size: 13px; color: #fff;
+  &.disponible { background: var(--ion-color-success); }
+  &.adoptado   { background: var(--ion-color-medium); }
+}
+
+.datos {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 8px;
+  .dato {
+    background: var(--ion-card-background, #1e1e1e);
+    border-radius: 10px; padding: 10px 12px;
+    small { display: block; color: var(--ion-color-medium); margin-bottom: 2px; }
+  }
+}
+
+h3 { margin: 18px 0 4px; font-size: 16px; }
+p  { margin: 0; line-height: 1.5; color: var(--ion-color-medium); }
+
+ion-button { margin-top: 24px; }

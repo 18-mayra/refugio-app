@@ -1,0 +1,49 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="success">
+    <ion-title>Mis Solicitudes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div *ngIf="cargando" class="ion-text-center ion-padding">
+    <ion-spinner color="success"></ion-spinner>
+    <p>Cargando tus solicitudes...</p>
+  </div>
+
+  <div *ngIf="!cargando && solicitudes.length === 0" class="ion-text-center ion-padding">
+    <ion-icon name="document-text-outline" style="font-size: 80px; color: gray;"></ion-icon>
+    <h3>No tienes solicitudes aún</h3>
+    <p>Cuando solicites adoptar a un animalito, aparecerá aquí.</p>
+    <ion-button expand="block" color="success" class="ion-margin-top" (click)="irAlInicio()">
+      Ver Animales
+    </ion-button>
+  </div>
+
+  <div *ngIf="!cargando && solicitudes.length > 0">
+    <ion-card *ngFor="let sol of solicitudes" class="ion-margin-bottom">
+      <ion-item lines="none">
+        <ion-avatar slot="start">
+          <!-- ✅ Aquí concatenamos la URL del backend para que cargue la imagen -->
+          <img [src]="sol.imagen_url ? apiUrl + sol.imagen_url : 'assets/img/perro.png'" />
+        </ion-avatar>
+        <ion-label>
+          <h2>{{ sol.animal_nombre }}</h2>
+          <p>Fecha: {{ sol.fecha_solicitud | date:'dd/MM/yyyy' }}</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-card-content>
+        <ion-badge [color]="sol.estado === 'pendiente' ? 'warning' : (sol.estado === 'aprobado' ? 'success' : 'danger')">
+          {{ sol.estado | uppercase }}
+        </ion-badge>
+        <p style="margin-top: 10px; font-size: 14px;">
+          <strong>Mensaje:</strong> {{ sol.mensaje }}
+        </p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <ion-refresher slot="fixed" (ionRefresh)="cargarSolicitudes($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+</ion-content>

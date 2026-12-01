@@ -1,0 +1,61 @@
+.titulo { margin: 8px 0 12px; font-weight: 600; }
+
+.centro { text-align: center; margin: 24px 0; color: var(--ion-color-medium); }
+
+.video-card {
+  margin-bottom: 20px;
+  p { margin: 8px 0 0; font-size: 14px; }
+}
+
+.video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 1;
+
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: auto;
+  }
+}
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding-bottom: 16px;
+}
+
+.galeria-item {
+  background: var(--ion-card-background, #fff);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+
+  img { width: 100%; height: 130px; object-fit: cover; display: block; }
+}
+
+.galeria-info {
+  padding: 8px 10px 12px;
+
+  h3 { margin: 0 0 4px; font-size: 16px; }
+  p  { margin: 0; font-size: 13px; color: var(--ion-color-medium); }
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #fff;
+
+  &.disponible { background: var(--ion-color-success); }
+  &.adoptado   { background: var(--ion-color-medium); }
+}

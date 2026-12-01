@@ -1,0 +1,73 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>🐾 Registrarse</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-list>
+    <ion-item>
+      <ion-input label="Nombre completo" labelPlacement="floating"
+        [(ngModel)]="nombre" type="text" placeholder="Nombre completo"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Correo electrónico" labelPlacement="floating"
+        [(ngModel)]="email" type="email" placeholder="correo@ejemplo.com"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Contraseña" labelPlacement="floating"
+        [(ngModel)]="password" type="password" placeholder="Mínimo 8 caracteres"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Confirmar contraseña" labelPlacement="floating"
+        [(ngModel)]="confirmPassword" type="password" placeholder="Repite la contraseña"></ion-input>
+    </ion-item>
+  </ion-list>
+
+  <!-- Aviso de Privacidad -->
+  <div class="aviso-section">
+
+    <div class="checkbox-aviso">
+      <ion-checkbox
+        [(ngModel)]="avisoAceptado"
+        labelPlacement="end"
+        justify="start">
+        <span class="texto-aviso">
+          He leído y <strong>acepto</strong> el
+          <a (click)="abrirAviso()" class="link-aviso">
+            Aviso de Privacidad
+          </a>
+          <br>
+          <small>(Requerido para registrarse - Lee el aviso primero)</small>
+        </span>
+      </ion-checkbox>
+    </div>
+
+    <p class="hint-text">
+      Haz clic en "Aviso de Privacidad" para leerlo y luego aceptarlo
+    </p>
+  </div>
+
+  <!-- Botón Registrarse -->
+  <ion-button
+    expand="block"
+    color="success"
+    class="ion-margin-top"
+    [disabled]="cargando || !avisoAceptado"
+    (click)="registrar()">
+    <ion-spinner *ngIf="cargando" name="crescent"></ion-spinner>
+    <span *ngIf="!cargando">Registrarse</span>
+  </ion-button>
+
+  <p class="ion-text-center ion-margin-top">
+    ¿Ya tienes cuenta?
+    <a (click)="router.navigateByUrl('/login')" style="color: #4CAF50; cursor: pointer;">
+      Inicia sesión aquí
+    </a>
+  </p>
+
+</ion-content>

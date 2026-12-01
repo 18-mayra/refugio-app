@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/animales"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Solicitar adopción</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="centro" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <p class="centro" *ngIf="!cargando && !animal">
+    ⚠️ No se encontró el animal seleccionado.
+  </p>
+
+  <ng-container *ngIf="animal">
+    <h2 class="seccion">📋 Animal seleccionado</h2>
+    <ion-card class="resumen">
+      <ion-card-content>
+        <h3>{{ animal.nombre }}</h3>
+        <p><strong>Tipo:</strong> {{ animal.tipo }}</p>
+        <p><strong>Raza:</strong> {{ animal.raza || 'No especificada' }}</p>
+        <p><strong>Edad:</strong> {{ animal.edad || '?' }} años</p>
+        <p><strong>Estado:</strong> {{ animal.estado || 'Disponible' }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <h2 class="seccion">📝 Tus datos</h2>
+
+    <ion-item>
+      <ion-input label="Nombre completo *" labelPlacement="floating"
+                 [(ngModel)]="form.nombre"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Correo electrónico *" labelPlacement="floating" type="email"
+                 [(ngModel)]="form.email"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Teléfono *" labelPlacement="floating" type="tel"
+                 [(ngModel)]="form.telefono"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Dirección (opcional)" labelPlacement="floating"
+                 [(ngModel)]="form.direccion"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-textarea label="¿Por qué quieres adoptar este animal? *" labelPlacement="floating"
+                    rows="4" [(ngModel)]="form.mensaje"></ion-textarea>
+    </ion-item>
+
+    <ion-button expand="block" class="enviar" [disabled]="enviando" (click)="enviar()">
+      <ion-spinner name="crescent" *ngIf="enviando"></ion-spinner>
+      <span *ngIf="!enviando">🐾 Enviar solicitud</span>
+    </ion-button>
+  </ng-container>
+</ion-content>

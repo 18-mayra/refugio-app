@@ -1,0 +1,52 @@
+.aviso-section {
+  margin-top: 20px;
+  padding: 12px;
+  background: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+
+  .checkbox-aviso {
+    --background: transparent;
+    --padding-start: 0;
+    --inner-padding-end: 0;
+    --color: #212121;          // ✅ Color del texto del ion-item
+
+    ion-checkbox {
+      --size: 20px;
+      --color: #212121;        // ✅ Texto del checkbox
+      --checkbox-background: #ffffff;
+      --checkbox-background-checked: #4CAF50;
+      --border-color: #999;
+      --border-color-checked: #4CAF50;
+      --checkmark-color: #ffffff;
+      
+      font-size: 13px;
+      line-height: 1.4;
+      color: #212121;          // ✅ Forzar negro en el texto
+    }
+
+    // Forzar color en cualquier span dentro
+    span {
+      color: #212121;          // ✅ Negro
+    }
+
+    strong {
+      color: #212121;          // ✅ Negro en negritas
+    }
+
+    .link-aviso {
+      color: #4CAF50;
+      font-weight: bold;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  }
+
+  .hint-text {
+    margin: 8px 0 0 0;
+    font-size: 11px;
+    color: #666;               // ✅ Gris oscuro (no tan claro)
+    text-align: center;
+    font-style: italic;
+  }
+}

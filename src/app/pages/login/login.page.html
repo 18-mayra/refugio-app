@@ -1,0 +1,63 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>🐾 Iniciar Sesión</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- PASO 1: Credenciales -->
+  <div *ngIf="!codigoEnviado">
+    <ion-list>
+      <ion-item>
+        <ion-input label="Correo electrónico" labelPlacement="floating"
+          [(ngModel)]="email" type="email" placeholder="correo@ejemplo.com"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input label="Contraseña" labelPlacement="floating"
+          [(ngModel)]="password" type="password" placeholder="Tu contraseña"></ion-input>
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" color="success" class="ion-margin-top"
+      [disabled]="cargando" (click)="enviarCredenciales()">
+      <ion-spinner *ngIf="cargando" name="crescent"></ion-spinner>
+      <span *ngIf="!cargando">Ingresar</span>
+    </ion-button>
+
+    <p class="ion-text-center ion-margin-top">
+      ¿No tienes cuenta?
+      <a (click)="router.navigateByUrl('/registro')" style="color: #4CAF50; cursor: pointer;">
+        Regístrate
+      </a>
+    </p>
+  </div>
+
+  <!-- PASO 2: Código -->
+  <div *ngIf="codigoEnviado">
+    <ion-text color="medium">
+      <p>Código enviado a: <strong>{{ email }}</strong></p>
+    </ion-text>
+
+    <p>Ingresa el código de 6 dígitos que recibiste:</p>
+
+    <ion-item>
+      <ion-input label="Código" labelPlacement="floating"
+        [(ngModel)]="codigo" type="text" maxlength="6"
+        inputmode="numeric" placeholder="000000"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" color="success" class="ion-margin-top"
+      [disabled]="cargando || codigo.length !== 6" (click)="verificarCodigo()">
+      <ion-spinner *ngIf="cargando" name="crescent"></ion-spinner>
+      <span *ngIf="!cargando">Verificar Código</span>
+    </ion-button>
+
+    <ion-button expand="block" fill="outline" color="medium"
+      class="ion-margin-top" (click)="volverALogin()">
+      ← Volver al inicio de sesión
+    </ion-button>
+  </div>
+
+</ion-content>

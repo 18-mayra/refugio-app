@@ -1,0 +1,78 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>🐾 Catálogo</ion-title>
+  </ion-toolbar>
+
+  <!-- Buscador nativo de Ionic -->
+  <ion-toolbar>
+    <ion-searchbar
+      placeholder="Buscar por nombre o raza..."
+      (ionInput)="buscar($event)"
+      animated>
+    </ion-searchbar>
+  </ion-toolbar>
+
+  <!-- Segmento para filtrar por tipo -->
+  <ion-toolbar>
+    <ion-segment [value]="tipoSeleccionado" (ionChange)="cambiarTipo($any($event).detail.value)">
+      <ion-segment-button value="Todos">
+        <ion-label>🐾 Todos</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="Perro">
+        <ion-label>🐕 Perros</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="Gato">
+        <ion-label>🐈 Gatos</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Cargando -->
+  <div *ngIf="cargando" class="ion-text-center ion-padding">
+    <ion-spinner name="crescent" color="success"></ion-spinner>
+    <p>Cargando animalitos...</p>
+  </div>
+
+  <!-- No hay resultados -->
+  <div *ngIf="!cargando && animalesFiltrados.length === 0" class="ion-text-center ion-padding">
+    <ion-text color="medium">
+      <h2>No se encontraron resultados 🐾</h2>
+      <p>Intenta con otro nombre o cambia los filtros.</p>
+    </ion-text>
+  </div>
+
+  <!-- Tarjetas de Animales -->
+  <ion-card *ngFor="let animal of animalesFiltrados" class="card-animal">
+
+    <img [src]="getImagenUrl(animal)" class="img-animal" loading="lazy" alt="{{ animal.nombre }}">
+
+    <ion-card-header>
+      <ion-card-subtitle style="display: flex; justify-content: space-between; align-items: center;">
+        <ion-badge color="success">{{ animal.tipo }}</ion-badge>
+        <span style="font-size: 12px; color: #666;">{{ animal.estado }}</span>
+      </ion-card-subtitle>
+      <ion-card-title>{{ animal.nombre }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p><strong>Raza:</strong> {{ animal.raza || 'Desconocida' }}</p>
+      <p><strong>Edad:</strong> {{ animal.edad }} años</p>
+      <p class="descripcion">{{ animal.descripcion || 'Sin descripción disponible.' }}</p>
+
+      <ion-button expand="block" color="success" fill="outline"
+                  class="ion-margin-top" (click)="verDetalles(animal)">
+        🔍 Ver detalles
+      </ion-button>
+
+      <ion-button expand="block" color="success"
+                  [disabled]="(animal.estado || '').toLowerCase() !== 'disponible'"
+                  (click)="solicitar(animal)">
+        🐾 Solicitar Adopción
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

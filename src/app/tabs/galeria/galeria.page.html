@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>📸 Galería</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="recargar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- VIDEOS -->
+  <h2 class="titulo">🎥 Videos que inspiran</h2>
+  <div class="video-card" *ngFor="let v of videos">
+    <div class="video-wrap">
+      <iframe [src]="v.url" title="Video del refugio"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen></iframe>
+    </div>
+    <p>{{ v.titulo }}</p>
+  </div>
+
+  <!-- ANIMALES -->
+  <h2 class="titulo">📷 Momentos especiales</h2>
+
+  <div class="centro" *ngIf="cargando">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <p class="centro" *ngIf="error">❌ Error al cargar la galería</p>
+
+  <p class="centro" *ngIf="!cargando && !error && animales.length === 0">
+    No hay animales disponibles
+  </p>
+
+  <div class="galeria-grid" *ngIf="!cargando && !error">
+    <div class="galeria-item" *ngFor="let animal of animales">
+      <img [src]="imagenDe(animal)" [alt]="animal.nombre" (error)="imagenError($event)" />
+      <div class="galeria-info">
+        <h3>{{ animal.nombre }}</h3>
+        <p>{{ animal.raza || 'Raza desconocida' }}</p>
+        <p>{{ animal.edad || '?' }} años</p>
+        <span class="badge"
+              [class.disponible]="animal.estado === 'Disponible'"
+              [class.adoptado]="animal.estado !== 'Disponible'">
+          {{ animal.estado || 'Disponible' }}
+        </span>
+      </div>
+    </div>
+  </div>
+</ion-content>
